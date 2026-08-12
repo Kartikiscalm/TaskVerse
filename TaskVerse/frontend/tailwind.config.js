@@ -32,6 +32,8 @@ export default {
                 'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                 'float': 'float 6s ease-in-out infinite',
                 'shine': 'shine 2s linear infinite',
+                'star-movement-bottom': 'star-movement-bottom linear infinite alternate',
+                'star-movement-top': 'star-movement-top linear infinite alternate',
             },
             keyframes: {
                 fadeIn: {
@@ -49,7 +51,15 @@ export default {
                 shine: {
                     '0%': { backgroundPosition: '-200% center' },
                     '100%': { backgroundPosition: '200% center' },
-                }
+                },
+                'star-movement-bottom': {
+                    '0%': { transform: 'translate(0%, 0%)', opacity: '1' },
+                    '100%': { transform: 'translate(-100%, 0%)', opacity: '0' },
+                },
+                'star-movement-top': {
+                    '0%': { transform: 'translate(0%, 0%)', opacity: '1' },
+                    '100%': { transform: 'translate(100%, 0%)', opacity: '0' },
+                },
             }
         },
     },
