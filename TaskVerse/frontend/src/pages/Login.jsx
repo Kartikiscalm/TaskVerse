@@ -86,25 +86,25 @@ const Login = () => {
                     <form onSubmit={handleLogin} className="w-full space-y-10">
                         <div className="space-y-6">
                             <div className="space-y-2">
-                                <label className="block text-[10px] font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-4 text-center">Designation</label>
+                                <label className="block text-[10px] font-black text-gray-700 dark:text-white uppercase tracking-[0.3em] ml-4 text-center">Designation</label>
                                 <input
                                     type="text"
                                     required
                                     value={username}
                                     onChange={e => setUsername(e.target.value)}
-                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-[#86868B]/40 font-outfit tracking-tighter"
+                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-gray-500 dark:placeholder:text-gray-400 font-outfit tracking-tighter"
                                     placeholder="DESIGNATION"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="block text-[10px] font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-4 text-center">Encryption Key</label>
+                                <label className="block text-[10px] font-black text-gray-700 dark:text-white uppercase tracking-[0.3em] ml-4 text-center">Encryption Key</label>
                                 <input
                                     type="password"
                                     required
                                     value={password}
                                     onChange={e => setPassword(e.target.value)}
-                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-[#86868B]/40 font-outfit uppercase tracking-tighter"
+                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-gray-500 dark:placeholder:text-gray-400 font-outfit uppercase tracking-tighter"
                                     placeholder="PASSWORD"
                                 />
                             </div>
