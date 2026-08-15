@@ -2,12 +2,10 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { RocketIcon, HomeIcon, ListIcon, TrophyIcon, UserIcon, UsersIcon, SettingsIcon, LogOutIcon, TrendingUp } from 'lucide-react';
+import StarBorder from './StarBorder';
 
 const Navbar = () => {
     const { logout, user } = useAuth();
-
-    const activeClass = "flex items-center space-x-4 text-[#0071E3] dark:text-[#0A84FF] bg-white/60 dark:bg-white/10 px-10 py-4 rounded-[1.75rem] transition-all duration-700 font-black scale-110 shadow-[0_25px_50px_-15px_rgba(0,113,227,0.3)] border border-white/60 dark:border-white/20 -translate-y-2 cursor-default z-10 backdrop-blur-md";
-    const currClass = "flex items-center space-x-4 text-[#86868B] dark:text-[#A1A1A6] hover:text-black dark:hover:text-white px-10 py-4 rounded-[1.75rem] transition-all duration-500 font-bold hover:-translate-y-2 hover:bg-white/30 dark:hover:bg-white/5 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] active:scale-90 scale-100";
 
     return (
         <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-8 px-8 pointer-events-none">
@@ -17,24 +15,36 @@ const Navbar = () => {
                 </div>
 
                 <div className="flex items-center gap-6 p-2 rounded-[2.5rem]">
-                    <NavLink to="/dashboard" className={({ isActive }) => isActive ? activeClass : currClass}>
-                        <HomeIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Home</span>
-                    </NavLink>
-                    <NavLink to="/tasks" className={({ isActive }) => isActive ? activeClass : currClass}>
-                        <ListIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Quests</span>
-                    </NavLink>
-                    <NavLink to="/groups" className={({ isActive }) => isActive ? activeClass : currClass}>
-                        <UsersIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Squad</span>
-                    </NavLink>
-                    <NavLink to="/leaderboard" className={({ isActive }) => isActive ? activeClass : currClass}>
-                        <TrophyIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Ranks</span>
-                    </NavLink>
-                    <NavLink to="/audit" className={({ isActive }) => isActive ? activeClass : currClass}>
-                        <TrendingUp className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Progress</span>
-                    </NavLink>
-                    <NavLink to="/settings" className={({ isActive }) => isActive ? activeClass : currClass}>
-                        <SettingsIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Settings</span>
-                    </NavLink>
+                    <StarBorder as="div" color="cyan" speed="5s">
+                        <NavLink to="/dashboard" className={({ isActive }) => isActive ? "flex items-center space-x-2 text-cyan-400" : "flex items-center space-x-2 text-gray-400 hover:text-white"}>
+                            <HomeIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Home</span>
+                        </NavLink>
+                    </StarBorder>
+                    <StarBorder as="div" color="cyan" speed="5s">
+                        <NavLink to="/tasks" className={({ isActive }) => isActive ? "flex items-center space-x-2 text-cyan-400" : "flex items-center space-x-2 text-gray-400 hover:text-white"}>
+                            <ListIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Quests</span>
+                        </NavLink>
+                    </StarBorder>
+                    <StarBorder as="div" color="cyan" speed="5s">
+                        <NavLink to="/groups" className={({ isActive }) => isActive ? "flex items-center space-x-2 text-cyan-400" : "flex items-center space-x-2 text-gray-400 hover:text-white"}>
+                            <UsersIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Squad</span>
+                        </NavLink>
+                    </StarBorder>
+                    <StarBorder as="div" color="cyan" speed="5s">
+                        <NavLink to="/leaderboard" className={({ isActive }) => isActive ? "flex items-center space-x-2 text-cyan-400" : "flex items-center space-x-2 text-gray-400 hover:text-white"}>
+                            <TrophyIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Ranks</span>
+                        </NavLink>
+                    </StarBorder>
+                    <StarBorder as="div" color="cyan" speed="5s">
+                        <NavLink to="/audit" className={({ isActive }) => isActive ? "flex items-center space-x-2 text-cyan-400" : "flex items-center space-x-2 text-gray-400 hover:text-white"}>
+                            <TrendingUp className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Progress</span>
+                        </NavLink>
+                    </StarBorder>
+                    <StarBorder as="div" color="cyan" speed="5s">
+                        <NavLink to="/settings" className={({ isActive }) => isActive ? "flex items-center space-x-2 text-cyan-400" : "flex items-center space-x-2 text-gray-400 hover:text-white"}>
+                            <SettingsIcon className="w-5 h-5 stroke-[2.5]" /> <span className="hidden md:block">Settings</span>
+                        </NavLink>
+                    </StarBorder>
                 </div>
 
                 <div className="flex items-center space-x-6">

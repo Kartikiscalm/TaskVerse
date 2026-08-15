@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { RocketIcon, ShieldAlertIcon } from 'lucide-react';
 import { GoogleLogin } from '@react-oauth/google';
+import RippleDistortion from '../components/RippleDistortion';
 
 const Login = () => {
     const { loginWithUsername } = useAuth();
@@ -46,7 +47,19 @@ const Login = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center p-8 relative overflow-hidden transition-colors duration-1000 bg-white dark:bg-black">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-[#0071E3]/5 dark:bg-[#0A84FF]/10 rounded-full blur-[150px] pointer-events-none transition-all duration-1000"></div>
+            <div className="absolute inset-0 z-0 pointer-events-none">
+                <RippleDistortion
+                    src="https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=3416&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    brushSize={80}
+                    strength={0.15}
+                    swirl={1}
+                    rings={4}
+                    grayscale
+                    tint="#4a375c"
+                    highlightColor="#6b2e2e"
+                    quality="low"
+                />
+            </div>
 
             <div className="w-full max-w-[520px] z-10 animate-slide-up">
                 <div className="glass-panel p-16 rounded-[4.5rem] flex flex-col items-center border-black/5 dark:border-white/10 bg-white/90 dark:bg-black/40 shadow-2xl backdrop-blur-3xl relative overflow-hidden">
@@ -73,25 +86,25 @@ const Login = () => {
                     <form onSubmit={handleLogin} className="w-full space-y-10">
                         <div className="space-y-6">
                             <div className="space-y-2">
-                                <label className="block text-[10px] font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-4 text-center">Designation</label>
+                                <label className="block text-[10px] font-black text-gray-700 dark:text-white uppercase tracking-[0.3em] ml-4 text-center">Designation</label>
                                 <input
                                     type="text"
                                     required
                                     value={username}
                                     onChange={e => setUsername(e.target.value)}
-                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-[#86868B]/40 font-outfit uppercase tracking-tighter"
+                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-gray-500 dark:placeholder:text-gray-400 font-outfit tracking-tighter"
                                     placeholder="DESIGNATION"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="block text-[10px] font-black text-[#86868B] dark:text-[#A1A1A6] uppercase tracking-[0.3em] ml-4 text-center">Encryption Key</label>
+                                <label className="block text-[10px] font-black text-gray-700 dark:text-white uppercase tracking-[0.3em] ml-4 text-center">Encryption Key</label>
                                 <input
                                     type="password"
                                     required
                                     value={password}
                                     onChange={e => setPassword(e.target.value)}
-                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-[#86868B]/40 font-outfit uppercase tracking-tighter"
+                                    className="w-full bg-black/5 dark:bg-white/5 border-2 border-transparent focus:border-[#0071E3]/30 dark:focus:border-[#0A84FF]/30 rounded-[2rem] px-8 py-6 text-2xl font-black text-black dark:text-white focus:outline-none focus:ring-8 focus:ring-blue-500/5 transition-all text-center placeholder:text-gray-500 dark:placeholder:text-gray-400 font-outfit uppercase tracking-tighter"
                                     placeholder="PASSWORD"
                                 />
                             </div>
